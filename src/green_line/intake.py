@@ -68,6 +68,8 @@ def resolve_max_age(max_age_days: int | None) -> int | None:
 def is_unicode_text(value: object) -> TypeGuard[str]:
     """Recognize strings encodable as strict UTF-8, without repairing code units."""
 
+    if type(value) is str and value.isascii():
+        return True
     return isinstance(value, str) and all(
         not 0xD800 <= ord(character) <= 0xDFFF for character in value
     )
