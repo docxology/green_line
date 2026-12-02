@@ -4,8 +4,8 @@
 
 Install [uv](https://docs.astral.sh/uv/) and run commands from the project root
 unless the render instructions change directories. The runtime uses Python
-3.11 or later and the standard library. The developer environment adds
-pytest, pytest-cov, and Ruff. The suite also checks that production source
+3.11 or later and the standard library. The repository pins Python 3.15 for
+development. The developer environment adds pytest, pytest-cov, and Ruff. The suite also checks that production source
 parses as Python 3.10 syntax.
 
 Install `rsvg-convert` (Debian or Ubuntu package `librsvg2-bin`, macOS package
@@ -28,10 +28,10 @@ See [native reports](native_reports.md) for replay context and
 ## Verify the checkout
 
 ```bash
-uv run --locked pytest tests/ --cov=src --cov-report=term
-uv run --locked ruff check src tests scripts
-uv run --locked python -c "import green_line; print(green_line.__version__)"
-uv run --locked python scripts/build_figures.py
+uv run --no-sync pytest tests/ --cov=src --cov-report=term
+uv run --no-sync ruff check src tests scripts
+uv run --no-sync python -c "import green_line; print(green_line.__version__)"
+uv run --no-sync python scripts/build_figures.py
 ```
 
 The full suite enforces the configured 90% branch and statement coverage floor
@@ -84,8 +84,8 @@ template_root="$(mktemp -d)/template"
 git clone https://github.com/docxology/template "$template_root"
 git -C "$template_root" checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
 
-uv sync --locked --python 3.11
-uv run --locked --python 3.11 python scripts/build_figures.py
+uv sync --locked --python 3.15
+uv run --no-sync python scripts/build_figures.py
 mkdir -p "$template_root/projects/working"
 ln -s "$green_line_root" "$template_root/projects/working/green_line"
 

@@ -22,9 +22,9 @@
 ## Verify commands
 
 ```bash
-uv sync
-uv run pytest tests/ --cov=src --cov-report=term
-uv run ruff check src tests scripts
-uv run python scripts/build_figures.py
-uv run pytest tests/test_formalism_claim_ledger.py
+uv sync --locked
+uv run --no-sync pytest tests/ --cov=src --cov-report=term
+uv run --no-sync ruff check src tests scripts
+uv run --no-sync python scripts/build_figures.py
+uv run --no-sync pytest tests/test_formalism_claim_ledger.py
 ```
