@@ -8,6 +8,7 @@ reading.
 | Task | Guide |
 | --- | --- |
 | Install, run a reading, and verify a checkout | [Development](development.md) |
+| Find the package interfaces and their contracts | [API index](api/README.md) |
 | Interpret or replay a report | [Native reports](native_reports.md) |
 | Record practice and compare declared markers over time | [Learner-owned review records](practice_records.md) |
 | Export an envelope and check report or provenance bindings | [Envelope checks](envelopes.md) |
