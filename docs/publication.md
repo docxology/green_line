@@ -8,8 +8,8 @@ A source declaration, GitHub Release, source archive, and rendered manuscript
 are separate objects; each needs its own publication and qualification evidence.
 
 Verified source archive **0.5.0**, deposited November 11, 2026:
-[Zenodo 24124419](https://doi.org/10.5281/zenodo.24124419). The deposit contains
-the [v0.5.0 tagged source ZIP](https://github.com/docxology/green_line/releases/tag/v0.5.0).
+[Zenodo 24124419](https://doi.org/10.5281/zenodo.24124419). The deposit contains one ZIP
+of the [v0.5.0 tagged source](https://github.com/docxology/green_line/releases/tag/v0.5.0).
 Its files match [source commit `959c087`](https://github.com/docxology/green_line/tree/959c087a86bd2105b9ce293bca02215fbb911693).
 This DOI identifies the source ZIP.
 
