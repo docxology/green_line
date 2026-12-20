@@ -19,7 +19,7 @@ Release code only when the full suite meets its coverage floor, lint and
 type checks pass, examples replay and regenerate, registry/claim/formalism
 ledgers agree, figures build, and publication versions agree. Runtime remains
 standard library only; external rendering and type-checking tools use their
-own GitVault environments. Record exact commands and measured results in a
+own isolated environments. Record exact commands and measured results in a
 dated `docs/releases/vX.Y.Z.md` packet, synchronized with CHANGELOG and all
 active version declarations. Historical subject versions and schema versions
 have separate meanings and are not rewritten.
@@ -28,7 +28,7 @@ Render PDF and HTML from the final manuscript using the
 [pinned workflow](development.md#render-and-validate-the-manuscript). Record
 the engine SHA, validation results, and whole-file checksums in the release packet. Do not change the engine
 to make this release pass. Render failures block release and belong in the
-report. Keep artifacts and intermediates under GitVault in ignored `output/`.
+report. Keep artifacts and intermediates in ignored `output/`.
 
 The current source is cited by repository until its exact edition/object is
 independently verified. Historical DOIs belong only to their earlier editions,
@@ -39,7 +39,7 @@ Manual reserve-first publication remains an alternative workflow; it is not a
 prerequisite for the explicitly authorized automatic integration below.
 
 After independent read-only audit, commit, create an annotated `vX.Y.Z` tag,
-and fast-forward push main and tag through the GitVault repository lease.
+and fast-forward push main and tag with ordinary Git after checking ownership.
 Verify remote main and the peeled tag against the authorized release commit.
 Inspect authenticated hooks immediately before creating a GitHub Release.
 The November 8, 2026 owner authorization covered that campaign's existing public
