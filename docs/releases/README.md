@@ -1,6 +1,8 @@
 # releases
 
-One packet per released version, all three files version-named:
+The local evidence packet in this directory is for **v0.2.0**. For later
+source deposits, see [Verified deposits](#verified-deposits). Use these
+filenames when recording another release packet:
 
 - `vX.Y.Z.md` — the exact commands run and the measured results.
 - `vX.Y.Z.audit.md` — findings from the independent read-only audit.
@@ -20,11 +22,18 @@ source ZIP and v0.1.0 working paper.
 
 ## Reading the 0.2.0 evidence
 
-The [release audit](v0.2.0.audit.md) reports the independent reviewer's
-cross-runtime replay and visual inspection. The
-[validation record](v0.2.0.validation.json) records the release gate and
-artifact digests. The [October implementation record](../review_20261020.md)
-summarizes the received review and records its body digest.
+Read the [release packet](v0.2.0.md) for the release team's commands and
+measured results, the [release audit](v0.2.0.audit.md) for the independent
+reviewer's cross-runtime and visual observations, and the
+[October implementation record](../review_20261020.md) for the received
+review summary and body digest.
+
+The [validation record](v0.2.0.validation.json) separates test results and
+coverage from the `source_commit`, `engine_commit`, and named artifact
+digests. Its `cross_runtime_replay` entries are aggregate counters for
+Python 3.14-to-3.10 replay, identical Python 3.10/3.14 outputs, and Python
+3.10 installed-wheel cases. The record supplies no per-case list or map
+to the reviewer's 48-report trace.
 
 A later isolated rerun reproduced the baseline suite totals at the commit
 named in the October record and the standalone suite totals at the commit
