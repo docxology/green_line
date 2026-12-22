@@ -11,6 +11,13 @@ checks the package version against `pyproject.toml`, `CHANGELOG.md`,
 `CITATION.cff`, `.zenodo.json`, and `docs/manuscript/config.yaml`, and checks
 the Zenodo metadata license. Verify the DOI using the publication procedure.
 
+## Verified deposits
+
+For **v0.5.0**, see the [tagged source](https://github.com/docxology/green_line/tree/v0.5.0)
+and [verified source ZIP](https://doi.org/10.5281/zenodo.24124419). The
+[publication guide](../publication.md) identifies the separate v0.4.0
+source ZIP and v0.1.0 working paper.
+
 ## Reading the 0.2.0 evidence
 
 The [release audit](v0.2.0.audit.md) reports the independent reviewer's
