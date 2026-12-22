@@ -1,6 +1,6 @@
 # green_line
 
-**Publication:** green_line — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.22833492](https://doi.org/10.5281/zenodo.22833492) · [Cite this work](CITATION.cff)
+**Green Line v0.5.0** by Daniel Ari Friedman. [Verified v0.5.0 source archive](https://doi.org/10.5281/zenodo.24124419) · [Publication and citation guide](docs/publication.md)
 
 A capacity-under-development instrument: the green line of the docxology
 line-set. It records what is deliberately still being learned — apprenticeships,

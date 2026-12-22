@@ -13,11 +13,9 @@ of the [v0.5.0 tagged source](https://github.com/docxology/green_line/releases/t
 Its files match [source commit `959c087`](https://github.com/docxology/green_line/tree/959c087a86bd2105b9ce293bca02215fbb911693).
 This DOI identifies the source ZIP.
 
-Previously verified source archive: **0.4.0** /
-<https://doi.org/10.5281/zenodo.24069457>. This identifies that SOURCE ZIP only,
-not this later source or a standalone rendered manuscript. The older retained
-title/DOI reference (`10.5281/zenodo.22833492`) remains historical; its exact
-edition version is not established here.
+The [v0.4.0 archive](https://doi.org/10.5281/zenodo.24069457) contains a separate
+source ZIP. The [v0.1.0 working paper](https://doi.org/10.5281/zenodo.22833492),
+published September 18, 2026, contains one file, `green_line_combined.pdf`.
 
 ## Release procedure
 
@@ -36,8 +34,7 @@ the engine SHA, validation results, and whole-file checksums in the release pack
 to make this release pass. Render failures block release and belong in the
 report. Keep artifacts and intermediates in ignored `output/`.
 
-The current source is cited by repository until its exact edition/object is
-independently verified. Historical DOIs belong only to their earlier editions,
+Cite later source checkouts by repository and exact revision. Historical DOIs belong only to their earlier editions,
 not to this candidate's own CFF identifiers or active `publication.doi`.
 
 Keep previously verified identifiers assigned to their historical editions.
