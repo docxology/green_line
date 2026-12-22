@@ -13,9 +13,9 @@ authors:
     affiliation: "Active Inference Institute"
     corresponding: true
 publication:
-  archived_version: "0.4.0"
-  archived_version_doi: "10.5281/zenodo.24069457"
-  doi_status: "Source edition 0.5.0 cited by repository; archived identifier is the 0.4.0 source ZIP only, not this manuscript"
+  archived_version: "0.5.0"
+  archived_version_doi: "10.5281/zenodo.24124419"
+  doi_status: "10.5281/zenodo.24124419 identifies the v0.5.0 source ZIP"
   repository_url: "https://github.com/docxology/green_line"
 keywords:
   - "active inference"
