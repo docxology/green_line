@@ -26,5 +26,5 @@ claims:
   - {claim_id: writing-tag-reach, kind: number, value: 5, source: tests/test_claim_ledger.py, artifact_path: src/green_line/registry.py, source_tier: test}
   - {claim_id: writing-marker-burden, kind: number, value: 10, source: tests/test_claim_ledger.py, artifact_path: src/green_line/registry.py, source_tier: test}
   - {claim_id: counter-signal-phrase-count, kind: number, value: 8, source: tests/test_claim_ledger.py, artifact_path: src/green_line/intake.py, source_tier: test}
-  - {claim_id: figure-count, kind: number, value: 3, source: tests/test_claim_ledger.py, artifact_path: src/green_line/figures/__init__.py, source_tier: test}
+  - {claim_id: figure-count, kind: number, value: 4, source: tests/test_claim_ledger.py, artifact_path: src/green_line/figures/__init__.py, source_tier: test}
   - {claim_id: digest-hex-length, kind: number, value: 64, source: tests/test_claim_ledger.py, artifact_path: src/green_line/serialization.py, source_tier: test}

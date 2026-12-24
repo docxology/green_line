@@ -32,7 +32,7 @@ Registry title and instruction wording are content, not decoration. The current
 American-English registry and worked-attempt description produce new registry,
 input, report, envelope, and provenance identities even where findings stay the
 same. The registry digest is the native content revision marker; schema 2.0 and
-declaration policy 2.1 remain unchanged. Current reports pin evaluator 0.5.0,
+declaration policy 2.1 remain unchanged. Current reports pin evaluator 0.5.1,
 including its malformed-Unicode intake behavior. Retained historical reports
 require their original producer for replay; the current evaluator rejects an
 older identity rather than silently migrating or relabeling the report.

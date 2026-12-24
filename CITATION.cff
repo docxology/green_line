@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Cite proposed source version 0.5.0 through its repository. The references identify earlier editions, not this candidate or a standalone manuscript."
+message: "Cite proposed source version 0.5.1 through its repository. The references identify earlier editions, not this candidate or a standalone manuscript."
 title: "green_line: a capacity-under-development instrument"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
-version: 0.5.0
-date-released: "2026-11-09"
+version: 0.5.1
+date-released: "2026-12-23"
 identifiers:
   - type: url
     value: "https://github.com/docxology/green_line"

@@ -1,6 +1,6 @@
 paper:
   title: "Green Line: a capacity-under-development instrument"
-  version: "0.5.0"
+  version: "0.5.1"
   date: "2026-11-09"
   cover:
     image: "../../output/figures/green_line_cover.png"
