@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 2026-12-23
+
+- Advance the evaluator version for the post-v0.5.0 `is_unicode_text` ASCII
+  fast path, so this source tree has a distinct identity from the archived
+  v0.5.0 source. Findings, report schemas, canonical encodings, and historical
+  v0.5.0 artifacts are unchanged and retain their original evaluator pin.
+
 ## 0.5.0 — 2026-11-09
 
 - Refuse declaration comparison when either reading is blocked by

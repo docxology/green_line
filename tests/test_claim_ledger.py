@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from green_line import GREEN_RECORDS, TAG_VOCABULARY
+from green_line.evidence import content_digest
+from green_line.figures import figure_registry
 from green_line.intake import COUNTER_SIGNAL_PHRASES
 from green_line.model import GrowthKind
 
@@ -34,9 +36,10 @@ def _numbers() -> dict[str, int]:
     return numbers
 
 
-def test_derived_rows_match_the_running_package() -> None:
-    numbers = _numbers()
-    expected = {
+def _derived() -> dict[str, int]:
+    """Every claim row derived from the running package."""
+
+    derived = {
         "record-count": len(GREEN_RECORDS),
         "growth-family-count": len(GrowthKind),
         "tag-vocabulary-size": len(TAG_VOCABULARY),
@@ -44,10 +47,27 @@ def test_derived_rows_match_the_running_package() -> None:
         "applicable-tag-record-cells": sum(len(r.tags) for r in GREEN_RECORDS),
         "tag-record-cell-total": len(GREEN_RECORDS) * len(TAG_VOCABULARY),
         "counter-signal-phrase-count": len(COUNTER_SIGNAL_PHRASES),
-        "figure-count": 3,
-        "digest-hex-length": 64,
+        "figure-count": len(figure_registry()["figures"]),
+        "digest-hex-length": len(content_digest("")),
     }
-    for claim_id, value in expected.items():
+    for tag in TAG_VOCABULARY:
+        applicable = [r for r in GREEN_RECORDS if tag in r.tags]
+        derived[f"{tag}-tag-reach"] = len(applicable)
+        derived[f"{tag}-marker-burden"] = sum(
+            len(r.required_markers) for r in applicable
+        )
+    return derived
+
+
+def test_derived_rows_match_the_running_package() -> None:
+    numbers = _numbers()
+    derived = _derived()
+    extra = sorted(set(numbers) - set(derived))
+    missing = sorted(set(derived) - set(numbers))
+    assert not extra and not missing, (
+        f"rows without derivation: {extra}; derived rows missing: {missing}"
+    )
+    for claim_id, value in derived.items():
         assert numbers[claim_id] == value, claim_id
 
 
