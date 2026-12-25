@@ -15,6 +15,14 @@ repository-code: "https://github.com/docxology/green_line"
 references:
   - type: software
     title: "green_line: a capacity-under-development instrument"
+    version: "0.5.0"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+    doi: "10.5281/zenodo.24124419"
+    notes: "Previously verified v0.5.0 source ZIP only; not a standalone rendered manuscript or this proposed edition."
+  - type: software
+    title: "green_line: a capacity-under-development instrument"
     authors:
       - family-names: Friedman
         given-names: Daniel Ari

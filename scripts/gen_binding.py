@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Emit owner-supplied metadata for Green Line's existing declaration.
-
-The Line Set owner assigns its working position. This file is neither an
-instruction to append a duplicate Green Line nor authority to admit a color.
-"""
+"""Emit owner-supplied metadata for Green Line's existing declaration."""
 
 from __future__ import annotations
 
@@ -13,22 +9,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from green_line.binding import binding_declaration
+
 ROOT = Path(__file__).resolve().parents[1]
-declaration = {
-    "id": "green_line",
-    "color": "green",
-    "question": "What is still growing?",
-    "job": (
-        "Capacity under development: apprenticeships, skills deliberately not "
-        "yet mastered, with marker/counter-signal staging"
-    ),
-    "must_not_become": "A resume, a competence certification, or a virtue signal",
-    "opus_stage": None,
-    "working_position": None,
-    "package_name": "green_line",
-    "registry_noun": "growth records",
-    "verdict_noun": "growth status",
-}
-out = ROOT / "data" / "binding_declaration.json"
-out.write_text(json.dumps(declaration, indent=2) + "\n", encoding="utf-8")
-print("wrote", out)
+
+
+def main() -> int:
+    if len(sys.argv) != 1:
+        print("usage: gen_binding.py (no arguments)", file=sys.stderr)
+        return 2
+    out = ROOT / "data" / "binding_declaration.json"
+    out.write_text(json.dumps(binding_declaration(), indent=2) + "\n", encoding="utf-8")
+    print("wrote", out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

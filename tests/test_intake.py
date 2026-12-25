@@ -28,6 +28,15 @@ def test_counter_signal_detection() -> None:
     assert not is_counter_signal("mentor session held")
 
 
+@pytest.mark.parametrize("raw", ("research", b"research", {"research": True}))
+def test_clean_labels_rejects_text_bytes_and_mappings(raw) -> None:
+    from green_line.intake import clean_labels
+
+    labels, notes = clean_labels(raw, "tag")
+    assert labels == frozenset()
+    assert notes == ("tag declaration is not a collection of labels and was ignored",)
+
+
 def test_observations_drop_malformed_labels() -> None:
     attempt = CultivationAttempt(
         "practice", frozenset({"research"}), ["  Mentor ", "  ", 42, None]

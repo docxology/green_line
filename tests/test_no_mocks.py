@@ -41,10 +41,13 @@ def test_fail_closed_via_real_callable_not_mock() -> None:
     class NotARecord:
         pass
 
-    assert "not a GreenRecord" in (
-        registry_shape_error((NotARecord(),)) or ""
+    assert "not a GreenRecord" in (registry_shape_error((NotARecord(),)) or "")
+    assert (
+        registry_shape_error(
+            (GreenRecord("x", "t", "w", frozenset({"research"}), ("m",)),)
+        )
+        is None
     )
-    assert registry_shape_error((GreenRecord("x", "t", "w", frozenset({"research"}), ("m",)),)) is None
 
 
 def test_absent_sibling_is_outcome_not_exception(witness_root: Path) -> None:

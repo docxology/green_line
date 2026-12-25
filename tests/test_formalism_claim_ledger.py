@@ -38,9 +38,7 @@ def _ledger() -> dict:
 
 
 def _citations() -> set[str]:
-    return {
-        row["value"] for row in _ledger()["claims"] if row["kind"] == "citation"
-    }
+    return {row["value"] for row in _ledger()["claims"] if row["kind"] == "citation"}
 
 
 def test_every_declared_label_is_in_the_ledger() -> None:
@@ -79,7 +77,10 @@ def test_every_ledger_source_path_exists() -> None:
 
 def test_wrong_anchor_and_wrong_existing_file_fail():
     row = _ledger()["claims"][0]
-    for change in ({"source_anchor": "def:absent"}, {"source_path": "docs/manuscript/02_method.md"}):
+    for change in (
+        {"source_anchor": "def:absent"},
+        {"source_path": "docs/manuscript/02_method.md"},
+    ):
         with pytest.raises(AssertionError):
             assert_row_resolves({**row, **change})
 
@@ -107,12 +108,15 @@ def test_build_ledger_reproduces_the_committed_artifact(tmp_path) -> None:
     from green_line.formalism_ledger import build_ledger
 
     import green_line.formalism_ledger as module
+
     before = LEDGER.read_bytes()
     original = module.OUT
     try:
         module.OUT = tmp_path / "ledger.json"
         summary = build_ledger()
-        assert module.OUT.read_bytes() == before, "build_ledger() drifted from the committed ledger"
+        assert module.OUT.read_bytes() == before, (
+            "build_ledger() drifted from the committed ledger"
+        )
     finally:
         module.OUT = original
     assert summary.endswith(f"with {len(_ledger()['claims'])} rows")

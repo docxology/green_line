@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import tomllib
+import datetime
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,7 +42,7 @@ def test_uv_lock_project_version_matches_package() -> None:
     assert project["version"] == __version__
 
 
-def test_current_envelope_edition_paths_match_version() -> None:
+def test_current_envelope_edition_is_not_claimed_before_generation() -> None:
     from green_line import __version__
 
     expected = f"current-envelopes/{__version__}"
@@ -50,7 +52,8 @@ def test_current_envelope_edition_paths_match_version() -> None:
         "data/README.md",
     ):
         text = (ROOT / relpath).read_text(encoding="utf-8")
-        assert expected in text, relpath
+        assert expected not in text, relpath
+    assert not (ROOT / "data" / "current-envelopes").exists()
 
 
 def test_publication_versions_and_license_agree():
@@ -61,3 +64,39 @@ def test_publication_versions_and_license_agree():
     assert zenodo["version"] == __version__
     assert f'version: "{__version__}"' in config
     assert "Apache-2.0" == zenodo["license"]
+
+
+def test_publication_dates_and_current_edition_agree() -> None:
+    from green_line import __version__
+
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text()
+    version_match = re.search(r'^  version: "([^"]+)"', config, re.MULTILINE)
+    date_match = re.search(r'^  date: "([^"]+)"', config, re.MULTILINE)
+    assert version_match and date_match
+    assert version_match.group(1) == __version__
+    config_date = date_match.group(1)
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    released_match = re.search(r'^date-released: "([^"]+)"', citation, re.MULTILINE)
+    assert released_match and released_match.group(1) == config_date
+    parsed = datetime.date.fromisoformat(config_date)
+    formatted = f"{parsed.strftime('%B')} {parsed.day}, {parsed.year}"
+    publication = (ROOT / "docs" / "publication.md").read_text(encoding="utf-8")
+    assert f"Source edition **{__version__}**, dated {formatted}." in publication
+
+
+def test_verified_archive_dois_are_synchronized() -> None:
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    zenodo = json.loads((ROOT / ".zenodo.json").read_text())
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text()
+    publication = (ROOT / "docs" / "publication.md").read_text(encoding="utf-8")
+    related = {entry["identifier"]: entry for entry in zenodo["related_identifiers"]}
+    for doi in (
+        "10.5281/zenodo.24124419",
+        "10.5281/zenodo.24069457",
+        "10.5281/zenodo.22833492",
+    ):
+        assert doi in citation
+        assert doi in zenodo["notes"]
+        assert related[doi]["scheme"] == "doi"
+    assert 'archived_version_doi: "10.5281/zenodo.24124419"' in config
+    assert "10.5281/zenodo.24124419" in publication

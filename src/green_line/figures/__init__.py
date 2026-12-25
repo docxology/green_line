@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+from math import ceil
 import shutil
 import subprocess
 from pathlib import Path
@@ -41,7 +42,12 @@ GRID_X = 78
 GRID_Y = 205
 ROWS = (len(GREEN_RECORDS) + COLS - 1) // COLS
 WIDTH = 1400
-MIN_FONT = 6
+MIN_FONT = 12
+CHIP_FONT = 14
+CHIP_GAP = 6
+CHIP_MIN_WIDTH = 66
+CHIP_PAD_X = 14
+CHIP_GLYPH_WIDTH = 0.62
 
 STATUS_FILL = {
     "STAGED": GREEN,
@@ -298,9 +304,43 @@ def growth_cards_svg() -> str:
 def marker_matrix_svg(records: tuple = GREEN_RECORDS) -> str:
     """Show the registry's marker contract without implying verification."""
 
-    width = 1400
+    tag_x = 610.0
+    marker_column_floor = 930.0
     row_y = 214
     row_h = 60
+    chip_height = 30
+
+    def chip_width(label: str) -> float:
+        """Estimate a chip width from the font size used to draw its text."""
+
+        return max(
+            float(CHIP_MIN_WIDTH),
+            2.0 * CHIP_PAD_X + len(label) * CHIP_FONT * CHIP_GLYPH_WIDTH,
+        )
+
+    rows = []
+    max_tag_right = 0.0
+    for index, record in enumerate(records):
+        tags = tuple(sorted(record.tags))
+        tag_widths = tuple(chip_width(tag) for tag in tags)
+        tag_right = tag_x + sum(tag_widths) + CHIP_GAP * max(0, len(tags) - 1)
+        max_tag_right = max(max_tag_right, tag_right)
+        markers = tuple(record.required_markers)
+        marker_widths = tuple(chip_width(label) for label in markers)
+        rows.append((index, record, tags, markers, marker_widths))
+
+    marker_x = max(marker_column_floor, max_tag_right + 24.0)
+    max_right = max(
+        max_tag_right,
+        marker_x + len("required growth markers") * 16 * CHIP_GLYPH_WIDTH,
+    )
+    for _, _, _, _, marker_widths in rows:
+        marker_right = (
+            marker_x + sum(marker_widths) + CHIP_GAP * max(0, len(marker_widths) - 1)
+        )
+        max_right = max(max_right, marker_right)
+    width = max(1400, int(ceil(max_right + 70.0)))
+
     body = [
         '<rect width="100%" height="100%" fill="' + PAPER + '"/>',
         headline(64, 58, "The registry's growth-marker contract"),
@@ -325,20 +365,24 @@ def marker_matrix_svg(records: tuple = GREEN_RECORDS) -> str:
         ),
         rect(50, 145, width - 100, len(records) * row_h + 66, fill=PANEL, stroke=GRID),
         text(78, 186, "record", size=16, fill=MUTED, weight="700"),
-        text(610, 186, "reviewed tags", size=16, fill=MUTED, weight="700"),
-        text(930, 186, "required growth markers", size=16, fill=MUTED, weight="700"),
+        text(tag_x, 186, "reviewed tags", size=16, fill=MUTED, weight="700"),
+        text(
+            marker_x, 186, "required growth markers", size=16, fill=MUTED, weight="700"
+        ),
     ]
 
     def chip(x: float, y: float, label: str, *, fill: str, stroke: str) -> float:
-        chip_width = max(66, 20 + len(label) * MIN_FONT * 1.6)
+        chip_width_value = chip_width(label)
         body.append(
             '<rect x="'
             + str(x)
             + '" y="'
             + str(y)
             + '" width="'
-            + str(chip_width)
-            + '" height="30" rx="15" fill="'
+            + str(chip_width_value)
+            + '" height="'
+            + str(chip_height)
+            + '" rx="15" fill="'
             + fill
             + '" stroke="'
             + stroke
@@ -346,7 +390,7 @@ def marker_matrix_svg(records: tuple = GREEN_RECORDS) -> str:
         )
         body.append(
             '<text x="'
-            + str(x + chip_width / 2)
+            + str(x + chip_width_value / 2)
             + '" y="'
             + str(y + 21)
             + '" fill="'
@@ -354,14 +398,14 @@ def marker_matrix_svg(records: tuple = GREEN_RECORDS) -> str:
             + '" text-anchor="middle" font-family="'
             + BODY_FONT
             + '" font-size="'
-            + str(MIN_FONT)
+            + str(CHIP_FONT)
             + 'px">'
             + esc(label)
             + "</text>"
         )
-        return chip_width
+        return chip_width_value
 
-    for index, record in enumerate(records):
+    for index, record, tags, markers, _ in rows:
         y = row_y + index * row_h
         accent = FAMILY_FILL.get(record.kind.value, GREEN)
         body.append(
@@ -390,12 +434,12 @@ def marker_matrix_svg(records: tuple = GREEN_RECORDS) -> str:
                 weight="700",
             )
         )
-        x: float = 610
-        for tag in sorted(record.tags):
-            x += chip(x, y + 6, tag, fill=GRAY, stroke=GRID) + 6
-        x = 930
-        for label in record.required_markers:
-            x += chip(x, y + 6, label, fill=MINT, stroke=GREEN) + 6
+        x = tag_x
+        for tag in tags:
+            x += chip(x, y + 6, tag, fill=GRAY, stroke=GRID) + CHIP_GAP
+        x = marker_x
+        for label in markers:
+            x += chip(x, y + 6, label, fill=MINT, stroke=GREEN) + CHIP_GAP
 
     legend_y = row_y + len(records) * row_h + 46
     body.append(text(78, legend_y, "Boundary", size=16, fill=INK, weight="700"))
@@ -593,7 +637,7 @@ def green_line_cover_svg() -> str:
         + '" role="img" aria-labelledby="cover-title cover-desc">'
         + '<title id="cover-title">Green Line: capacity under development</title>'
         + '<desc id="cover-desc">On a pale green cream field inside a thin rule '
-        "frame, a thick green stroke rises from the lower left through six solid "
+        "frame, a thick green stroke rises from the lower left through seven solid "
         "markers and continues as a dashed line through three hollow markers, "
         "with faint practice ticks along the base; the small-caps title Green "
         "Line sits top-left and the small-caps tagline Capacity Under "
@@ -613,7 +657,7 @@ def figure_registry() -> dict:
         "label": "fig:green-line-cover",
         "filename": f"{COVER_NAME}.png",
         "caption": "Cover plate showing growth drawn with its unrealized continuation left visible",
-        "alt_text": "A thick green stroke rises through six solid markers and continues as a dashed line through three hollow markers, on a cream field inside a thin rule frame, titled Green Line and tagged Capacity Under Development",
+        "alt_text": "A thick green stroke rises through seven solid markers and continues as a dashed line through three hollow markers, on a cream field inside a thin rule frame, titled Green Line and tagged Capacity Under Development",
         "interpretive_claim": "shows growth that is explicit about its own incompleteness",
         "epistemic_boundary": "the plate is a metaphor, not a measure of any person's development",
         "source": "green_line registry, evaluator rules, and manuscript protocol",

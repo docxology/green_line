@@ -14,6 +14,13 @@ def test_binding_declaration_parses() -> None:
     assert isinstance(payload, dict)
 
 
+def test_binding_helper_matches_prepared_declaration() -> None:
+    from green_line.binding import binding_declaration
+
+    payload = json.loads(DECLARATION.read_text(encoding="utf-8"))
+    assert binding_declaration() == payload
+
+
 def test_binding_declaration_matches_brief() -> None:
     payload = json.loads(DECLARATION.read_text(encoding="utf-8"))
     assert payload["id"] == "green_line"

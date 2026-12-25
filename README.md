@@ -57,17 +57,16 @@ its archive policy.
 This instrument belongs to the [current Line Set declaration](https://github.com/docxology/line_set),
 whose colorless Main reader holds the instruments apart. The Witness Register
 is outside `LINE_SET` and co-registers report envelopes without aggregation.
-Sources may be optional or access-controlled; the roster does not promise public
-availability:
+The roster links each public source repository:
 
 - [Black Line](https://github.com/docxology/black_line) — declared practice and evidence-label coverage
 - [Golden Line](https://github.com/docxology/golden_line) — the aspiration and horizon registry
 - [Red Line](https://github.com/docxology/red_line) — the cognitive-security registry of self-assessments
 - [White Line](https://github.com/docxology/white_line) — the absence and omission ledger
 - [Silver Line](https://github.com/docxology/silver_line) — the memory-and-succession instrument
-- Violet Line — the consent ledger of affected parties; source access may be restricted
+- [Violet Line](https://github.com/docxology/violet_line) — the consent ledger of affected parties
 - [Blue Line](https://github.com/docxology/blue_line) — the stewardship instrument for maintained commitments
-- Copper Line — dimensioned finite-resource allocation arithmetic and burden attribution, not learner progress or permission; source access may be restricted
-- Iron Line — scenario-bound recorded recovery comparisons, not competence, reliability, or permission certification; source access may be restricted
+- [Copper Line](https://github.com/docxology/copper_line) — dimensioned finite-resource allocation arithmetic and burden attribution, not learner progress or permission
+- [Iron Line](https://github.com/docxology/iron_line) — scenario-bound recorded recovery comparisons, not competence, reliability, or permission certification
 - [The Line Set](https://github.com/docxology/line_set) — the cross-line set reader holding instruments apart
 - [The Witness Register](https://github.com/docxology/witness_register) — co-registration without aggregation

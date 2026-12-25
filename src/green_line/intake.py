@@ -9,7 +9,7 @@ an exception.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import date, datetime
 from typing import TypeGuard
 
@@ -139,7 +139,7 @@ def clean_labels(raw: object, field: str) -> tuple[frozenset[str], tuple[str, ..
     declaration or token that had to be ignored.
     """
 
-    if isinstance(raw, str) or not isinstance(raw, Iterable):
+    if isinstance(raw, (str, bytes, Mapping)) or not isinstance(raw, Iterable):
         return frozenset(), (
             f"{field} declaration is not a collection of labels and was ignored",
         )

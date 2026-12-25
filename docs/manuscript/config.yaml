@@ -1,7 +1,7 @@
 paper:
   title: "Green Line: a capacity-under-development instrument"
   version: "0.5.1"
-  date: "2026-11-09"
+  date: "2026-12-23"
   cover:
     image: "../../output/figures/green_line_cover.png"
     alt: "A green line rises through solid markers and continues as a dashed line through hollow markers."

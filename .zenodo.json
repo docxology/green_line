@@ -23,6 +23,21 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.24124419",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24069457",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22833492",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/docxology/green_line",
       "relation": "isSupplementTo",
       "scheme": "url"
@@ -63,6 +78,16 @@
       "scheme": "url"
     },
     {
+      "identifier": "https://github.com/docxology/copper_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/iron_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
       "identifier": "https://github.com/docxology/line_set",
       "relation": "isPartOf",
       "scheme": "url"
@@ -73,5 +98,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Source metadata for version 0.5.1; a source declaration is not a release or deposit receipt. Previously verified source archive: 0.4.0 / 10.5281/zenodo.24069457, identifying that SOURCE ZIP only, not a standalone manuscript or this source edition. Retained earlier edition: 10.5281/zenodo.22833492; exact version is not established here. Cite later source through its repository until its exact edition/object is independently verified. The existing public automatic integration was authorized on November 8, 2026; future publication requires current owner authority and actual archive verification under docs/publication.md. Main is the colorless reader and Witness remains outside LINE_SET. Copper allocation and Iron recovery are distinct from Green's learner-owned marker coverage."
+  "notes": "Source metadata for version 0.5.1; a source declaration is not a release or deposit receipt. Previously verified source archives: 0.5.0 / 10.5281/zenodo.24124419 and 0.4.0 / 10.5281/zenodo.24069457, each identifying that SOURCE ZIP only, not a standalone manuscript or this source edition. Retained earlier edition: 10.5281/zenodo.22833492; exact version is not established here. Cite later source through its repository until its exact edition/object is independently verified. The existing public automatic integration was authorized on November 8, 2026; future publication requires current owner authority and actual archive verification under docs/publication.md. Main is the colorless reader and Witness remains outside LINE_SET. Copper allocation and Iron recovery are distinct from Green's learner-owned marker coverage."
 }

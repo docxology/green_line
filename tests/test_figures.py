@@ -5,13 +5,21 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import pytest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from green_line.figures import (
+    GRAY,
+    GREEN,
+    MINT,
+    PAPER,
     build_figures,
+    figure_registry,
+    green_line_cover_svg,
     growth_cards_svg,
+    marker_matrix_svg,
 )
 
 
@@ -79,3 +87,67 @@ def test_growth_card_multiline_title_does_not_overlap_body():
     title_end = next(n for n in nodes if n.text == "language")
     body_start = next(n for n in nodes if n.text == "Flag observations phrased as")
     assert float(body_start.attrib["y"]) - float(title_end.attrib["y"]) >= 30
+
+
+def test_marker_matrix_chip_geometry_is_legible_and_non_overlapping():
+    namespace = "{http://www.w3.org/2000/svg}"
+    root = ET.fromstring(marker_matrix_svg())
+    chips = [
+        rect for rect in root.iter(namespace + "rect") if rect.attrib.get("rx") == "15"
+    ]
+    assert chips
+    rows: dict[str, list[tuple[float, float, str]]] = {}
+    for chip in chips:
+        y = chip.attrib["y"]
+        start = float(chip.attrib["x"])
+        end = start + float(chip.attrib["width"])
+        rows.setdefault(y, []).append((start, end, chip.attrib["fill"]))
+    for y, row in rows.items():
+        tag_right = max(end for _, end, fill in row if fill == GRAY)
+        marker_left = min(start for start, _, fill in row if fill == MINT)
+        assert tag_right < marker_left, (y, tag_right, marker_left)
+    labels = [
+        node
+        for node in root.iter(namespace + "text")
+        if node.attrib.get("text-anchor") == "middle"
+    ]
+    assert labels
+    for label in labels:
+        assert float(label.attrib["font-size"].removesuffix("px")) >= 12
+
+
+def test_cover_solid_marker_count_matches_description():
+    namespace = "{http://www.w3.org/2000/svg}"
+    root = ET.fromstring(green_line_cover_svg())
+    circles = list(root.iter(namespace + "circle"))
+    solid = [
+        circle
+        for circle in circles
+        if circle.attrib["fill"] == GREEN and circle.attrib["stroke"] == PAPER
+    ]
+    hollow = [
+        circle
+        for circle in circles
+        if circle.attrib["fill"] == PAPER and circle.attrib["stroke"] == GREEN
+    ]
+    numbers = {
+        "one": 1,
+        "two": 2,
+        "three": 3,
+        "four": 4,
+        "five": 5,
+        "six": 6,
+        "seven": 7,
+    }
+    desc = root.find(namespace + "desc").text or ""
+    alt_text = next(
+        figure["alt_text"]
+        for figure in figure_registry()["figures"]
+        if figure["label"] == "fig:green-line-cover"
+    )
+    for text in (desc, alt_text):
+        solid_match = re.search(r"through (\w+) solid markers", text)
+        hollow_match = re.search(r"through (\w+) hollow markers", text)
+        assert solid_match is not None and hollow_match is not None
+        assert len(solid) == numbers[solid_match.group(1)]
+        assert len(hollow) == numbers[hollow_match.group(1)]

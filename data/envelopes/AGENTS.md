@@ -20,7 +20,8 @@
   it neither loads nor verifies that commit.
 - A new edition needs its actual committed producer source and a new empty
   destination, for example `output/example-bundles/<actual-producer-sha>`.
-  Never omit `--output-dir` for a new edition: the default overwrites this archive.
+  Both `--output-dir` and `--source-commit` are required; no implicit archive
+  destination or HEAD producer label is selected.
 - `tests/test_review_bundles.py` separates current generation from historical
   hash integrity and replay; historical source hashes need not match current code.
   `test_witness_surfaces.py` checks the frozen envelope field shape.

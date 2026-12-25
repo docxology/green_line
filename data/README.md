@@ -9,5 +9,5 @@
   prepared here; the line_set maintainer preserves its assigned working position.
 - `envelopes/` — historical 0.2.0 witness records and native reports exported
   through the public API. Preserve their bytes and producer provenance.
-  Generate the current 0.5.1 edition into `current-envelopes/0.5.1/` only after
-  committing its producer source; see `envelopes/README.md`.
+  No 0.5.1 current edition is generated here; generate one into a new empty
+  destination only after committing its producer source; see `envelopes/README.md`.

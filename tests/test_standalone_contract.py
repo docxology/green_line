@@ -37,7 +37,9 @@ def test_no_sibling_imports_in_code() -> None:
         assert paths, f"empty {tree} static import scan"
         for path in paths:
             text = path.read_text(encoding="utf-8")
-            offenders.extend(f"{path}: {name}" for name in sorted(sibling_imports(text)))
+            offenders.extend(
+                f"{path}: {name}" for name in sorted(sibling_imports(text))
+            )
     assert not offenders, offenders
 
 

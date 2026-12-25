@@ -38,9 +38,9 @@ Historical byte reproduction requires the matching source checkout and hashes,
 not just passing its SHA to today's generator. `--source-commit` labels the
 running source; it does not load or verify a historical checkout. Both
 `--source-commit` and `--output-dir` are required: no implicit HEAD declaration
-or historical output directory is selected. Generate 0.5.1 into
-`data/current-envelopes/0.5.1/` only after its producer source is committed,
-using that actual full SHA and a new empty destination; see
+or historical output directory is selected. No 0.5.1 current edition has been
+generated here; generate one into a new empty destination only after its
+producer source is committed, using that actual full SHA; see
 the [edition recipe](../data/envelopes/README.md). The named same-subject fixture
 is used directly; `gap_list` is reference-only, not a scored declaration.
 Its historical witness subject remains pinned to its original version.

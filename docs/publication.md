@@ -2,7 +2,7 @@
 
 ## Source citation and archive objects
 
-Source edition **0.5.0**, dated November 9, 2026. Cite inspected source
+Source edition **0.5.1**, dated December 23, 2026. Cite inspected source
 through <https://github.com/docxology/green_line> with its version and exact revision.
 A source declaration, GitHub Release, source archive, and rendered manuscript
 are separate objects; each needs its own publication and qualification evidence.
@@ -52,5 +52,5 @@ verify each resulting archive's repository, tag, version, and contents.
 A reserved DOI is not a published deposit. Never prefill a DOI or amend an
 immutable tag to insert one learned afterward. Without explicit archive
 authority, a Zenodo hook or inconclusive inspection still blocks the Release.
-PyPI, private-source disclosure, and new private-sibling deposit automation
-remain unauthorized.
+PyPI, private-source disclosure, and sibling deposit automation remain
+unauthorized.

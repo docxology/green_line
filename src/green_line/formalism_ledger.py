@@ -25,8 +25,10 @@ def build_ledger() -> str:
                 label = found.group(1)
                 if label in labels:
                     raise ValueError(f"duplicate formalism label: {label}")
-                labels[label] = (path.relative_to(ROOT).as_posix(),
-                                 path.read_text(encoding="utf-8")[:match.start()].count("\n") + 1)
+                labels[label] = (
+                    path.relative_to(ROOT).as_posix(),
+                    path.read_text(encoding="utf-8")[: match.start()].count("\n") + 1,
+                )
 
     if not labels:
         raise ValueError("empty formalism declaration scan")
