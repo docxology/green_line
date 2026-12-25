@@ -118,10 +118,20 @@ def _read(
         raise ValueError("instrument_id must be nonblank")
     if not is_unicode_text(instrument_id):
         raise ValueError("instrument_id must contain usable Unicode text")
-    if isinstance(registry_vocabulary, frozenset) and any(
-        isinstance(tag, str) and not is_unicode_text(tag) for tag in registry_vocabulary
+    if not isinstance(registry_vocabulary, frozenset) or not registry_vocabulary:
+        raise ValueError(
+            "registry_vocabulary must be a nonempty frozenset of canonical tags"
+        )
+    if any(
+        not isinstance(tag, str)
+        or not is_unicode_text(tag)
+        or not tag
+        or tag != tag.strip().lower()
+        for tag in registry_vocabulary
     ):
-        raise ValueError("registry_vocabulary must contain usable Unicode text")
+        raise ValueError(
+            "registry_vocabulary must be a nonempty frozenset of canonical tags"
+        )
     if registry_vocabulary != TAG_VOCABULARY and instrument_id == "green_line":
         raise ValueError("a different vocabulary requires an explicit instrument_id")
     if episode_policy not in ("combine_declared", "single_episode"):

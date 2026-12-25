@@ -8,10 +8,16 @@ from green_line import GREEN_RECORDS, TAG_VOCABULARY
 from green_line.evidence import content_digest
 from green_line.figures import figure_registry
 from green_line.intake import COUNTER_SIGNAL_PHRASES
-from green_line.model import GrowthKind
+from green_line.model import GreenRecord, GrowthKind
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "data" / "claim_ledger.yaml"
+
+
+def _distinct_marker_count(records: tuple[GreenRecord, ...]) -> int:
+    """Count distinct marker strings across records, not total marker slots."""
+
+    return len({marker for record in records for marker in record.required_markers})
 
 
 def _numbers() -> dict[str, int]:
@@ -43,7 +49,7 @@ def _derived() -> dict[str, int]:
         "record-count": len(GREEN_RECORDS),
         "growth-family-count": len(GrowthKind),
         "tag-vocabulary-size": len(TAG_VOCABULARY),
-        "distinct-marker-count": sum(len(r.required_markers) for r in GREEN_RECORDS),
+        "distinct-marker-count": _distinct_marker_count(GREEN_RECORDS),
         "applicable-tag-record-cells": sum(len(r.tags) for r in GREEN_RECORDS),
         "tag-record-cell-total": len(GREEN_RECORDS) * len(TAG_VOCABULARY),
         "counter-signal-phrase-count": len(COUNTER_SIGNAL_PHRASES),
@@ -79,6 +85,15 @@ def test_per_tag_reach_and_burden() -> None:
         assert numbers[f"{tag}-marker-burden"] == sum(
             len(r.required_markers) for r in applicable
         ), tag
+
+
+def test_repeated_marker_across_records_does_not_inflate_distinct_count() -> None:
+    records = (
+        GreenRecord("one", "One", "w", frozenset({"analysis"}), ("mentor", "draft")),
+        GreenRecord("two", "Two", "w", frozenset({"analysis"}), ("mentor",)),
+    )
+    assert _distinct_marker_count(records) == 2
+    assert sum(len(record.required_markers) for record in records) == 3
 
 
 def test_every_artifact_path_exists() -> None:
