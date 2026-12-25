@@ -77,6 +77,23 @@ def test_invalid_evaluation_policy_is_rejected(kwargs):
 
 
 @pytest.mark.parametrize(
+    "vocabulary",
+    (
+        42,
+        frozenset(),
+        frozenset({"analysis", 1}),
+        frozenset({"Research"}),
+        frozenset({" analysis"}),
+        frozenset({"\ud800"}),
+    ),
+)
+def test_malformed_registry_vocabulary_is_rejected(vocabulary):
+    attempt = CultivationAttempt("p", frozenset({"analysis"}))
+    with pytest.raises(ValueError, match="registry_vocabulary"):
+        read_cultivation(attempt, registry_vocabulary=vocabulary, instrument_id="probe")
+
+
+@pytest.mark.parametrize(
     "payload", ("{}", "[]", '{"schema_version":"green.native-reading/2.0"}')
 )
 def test_g03_malformed_archives_fail_closed(payload):

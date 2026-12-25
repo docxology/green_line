@@ -12,15 +12,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Install the system packages the suite requires
         run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
 
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+
+      - name: Check lockfile
+        run: uv lock --check
 
       - name: Lint
-        run: uv run --frozen --no-progress ruff check src tests scripts
+        run: uv run --locked --no-progress ruff check src tests scripts
 
       - name: Test
-        run: uv run --frozen --no-progress pytest -q --cov=src --cov-report=term
+        run: uv run --locked --no-progress pytest -q --cov=src --cov-report=term
