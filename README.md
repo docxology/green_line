@@ -70,3 +70,8 @@ The roster links each public source repository:
 - [Iron Line](https://github.com/docxology/iron_line) — scenario-bound recorded recovery comparisons, not competence, reliability, or permission certification
 - [The Line Set](https://github.com/docxology/line_set) — the cross-line set reader holding instruments apart
 - [The Witness Register](https://github.com/docxology/witness_register) — co-registration without aggregation
+
+## Repository standard
+
+- License: see [LICENSE](LICENSE).
+- Tests: run the repository test suite (`python -m pytest -q`).
