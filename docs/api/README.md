@@ -4,6 +4,13 @@ Import the supported names from `green_line`. The runtime uses the standard
 library and evaluates the declarations supplied by the caller in memory.
 The package declares no installed console command or service endpoint.
 
+The complete generated reference — every public export with its defining
+module and signature, every runtime module, and the script entry points — is
+in the [API reference index](index.md). It is generated from the package source
+with the standard-library AST by
+[`scripts/build_api_docs.py`](../../scripts/build_api_docs.py)
+(`--write` / `--check`); do not edit it by hand.
+
 | Surface | Input and result | Source and guide |
 | --- | --- | --- |
 | Read declarations | `read_cultivation` accepts a `CultivationAttempt` and returns a `GreenReading`. `read_with_surfaces` also returns the typed marker surfaces aligned with the findings. Pin `as_of` and the observation-age policy for repeatable review. | [Evaluator](../../src/green_line/evaluator.py) · [Run a reading](../development.md#run-a-reading) |
@@ -18,3 +25,5 @@ exports. The [project scripts](../../scripts/README.md) are local maintenance
 entry points. Figure and envelope generation can write to their documented
 output locations. The [claim boundaries](../claim_boundaries.md) apply to all
 readings and comparisons.
+
+[Documentation index](../README.md) · [Complete API reference](index.md)

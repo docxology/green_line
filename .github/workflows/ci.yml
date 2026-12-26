@@ -26,5 +26,27 @@ jobs:
       - name: Lint
         run: uv run --locked --no-progress ruff check src tests scripts
 
+      - name: Format check
+        run: uv run --locked --no-progress ruff format --check src tests scripts
+
+      - name: API docs and ledger freshness
+        run: |
+          uv run --locked --no-progress python scripts/build_api_docs.py --check
+          uv run --locked --no-progress python scripts/gen_formalism_ledger.py --check
+
+      - name: Type check
+        # basedpyright exits 1 when advisory warnings exist even with
+        # --level error; gate on zero errors while surfacing the summary.
+        run: |
+          log=$(mktemp)
+          set +e
+          uvx --from basedpyright==1.40.2 basedpyright src/green_line --level error 2>&1 | tee "$log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if ! grep -qE "0 errors, [0-9]+ warnings" "$log"; then
+            echo "basedpyright reported errors (exit $status)" >&2
+            exit 1
+          fi
+
       - name: Test
         run: uv run --locked --no-progress pytest -q --cov=src --cov-report=term

@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "green_line"
 version = "0.5.1"
 description = "A capacity-under-development instrument: growth records with staged marker/counter-signal intake"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [{name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}]
 requires-python = ">=3.11"
 dependencies = []

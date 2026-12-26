@@ -33,6 +33,58 @@ def test_gen_formalism_ledger_cli_rejects_arguments() -> None:
     assert result.returncode == 2
 
 
+def test_gen_formalism_ledger_cli_check_mode(tmp_path: Path) -> None:
+    check = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/gen_formalism_ledger.py"), "--check"],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+        env={"PYTHONPATH": str(ROOT / "src")},
+    )
+    assert check.returncode == 0, check.stdout + check.stderr
+    assert "current" in check.stdout
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "green_formalism_check", ROOT / "scripts" / "gen_formalism_ledger.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    from green_line import formalism_ledger
+
+    original = formalism_ledger.OUT
+    try:
+        formalism_ledger.OUT = tmp_path / "ledger.json"
+        assert module.check_ledger() is False
+        formalism_ledger.build_ledger()
+        assert module.check_ledger() is True
+    finally:
+        formalism_ledger.OUT = original
+
+
+def test_build_api_docs_cli_check_and_rejection() -> None:
+    checked = subprocess.run(
+        [sys.executable, "scripts/build_api_docs.py", "--check"],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+        env={"PYTHONPATH": str(ROOT / "src")},
+    )
+    assert checked.returncode == 0, checked.stdout + checked.stderr
+    assert "current" in checked.stdout
+    bad = subprocess.run(
+        [sys.executable, "scripts/build_api_docs.py", "--unexpected"],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+        env={"PYTHONPATH": str(ROOT / "src")},
+    )
+    assert bad.returncode == 2
+    assert "usage:" in bad.stderr
+    assert not bad.stdout
+
+
 def test_gen_binding_cli_rejects_arguments() -> None:
     result = subprocess.run(
         [sys.executable, "scripts/gen_binding.py", "extra"],

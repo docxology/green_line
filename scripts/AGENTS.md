@@ -8,10 +8,11 @@ unexpected arguments, and delegate to one package entrypoint.
 
 ## Files
 
+- `build_api_docs.py` — writes or checks the generated `docs/api/index.md` reference (`--write` / `--check`) via `green_line.api_docs`
 - `build_figures.py` — calls `green_line.figures.build_figures()` and prints the figure count
 - `gen_binding.py` — writes `data/binding_declaration.json`
 - `gen_envelopes.py` — generates a new edition through the public API; requires an explicit destination and producer SHA rather than overwrite historical `data/envelopes/` by default
-- `gen_formalism_ledger.py` — regenerates `data/formalism_claim_ledger.json` via `green_line.formalism_ledger.build_ledger()`
+- `gen_formalism_ledger.py` — regenerates `data/formalism_claim_ledger.json` via `green_line.formalism_ledger.build_ledger()` (`--check` verifies without writing)
 
 ## Canonical commands
 

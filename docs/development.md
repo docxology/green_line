@@ -28,9 +28,13 @@ See [native reports](native_reports.md) for replay context and
 ## Verify the checkout
 
 ```bash
+uv lock --check
 uv run --no-sync pytest tests/ --cov=src --cov-report=term
 uv run --no-sync ruff check src tests scripts
-uv run --no-sync python -c "import green_line; print(green_line.__version__)"
+uv run --no-sync ruff format --check src tests scripts
+uvx --from basedpyright==1.40.2 basedpyright src/green_line --level error
+uv run --no-sync python scripts/build_api_docs.py --check
+uv run --no-sync python scripts/gen_formalism_ledger.py --check
 uv run --no-sync python scripts/build_figures.py
 ```
 
