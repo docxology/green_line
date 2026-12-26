@@ -37,7 +37,7 @@ Package version: `0.5.1` · public exports: `38`
 | `SCOPE_AND_NONCLAIMS` | `green_line.envelope` | `constant` |  |
 | `SignalStatus` | `green_line.model` | `class` | Outcome for one growth record whose stages apply to an attempt. |
 | `TAG_VOCABULARY` | `green_line.registry` | `constant` |  |
-| `__version__` | `green_line.version` | `constant`: `'0.5.1'` |  |
+| `__version__` | `green_line` | `constant`: `'0.5.1'` |  |
 | `canonical_envelope` | `green_line.envelope` | `function`: `canonical_envelope(envelope: ReadingEnvelope) -> str` | Serialize an envelope to stable JSON for archiving beside its report. |
 | `canonical_reading` | `green_line.serialization` | `function`: `canonical_reading(reading: GreenReading) -> str` | Serialize a reading into stable JSON so results can be archived. |
 | `canonical_registry` | `green_line.serialization` | `function`: `canonical_registry(records: tuple[GreenRecord, ...]) -> str` | Serialize records into stable JSON for review and comparison. |
