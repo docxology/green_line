@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 ## 0.5.1 — 2026-12-23
 
 - Advance the evaluator version for the post-v0.5.0 `is_unicode_text` ASCII
