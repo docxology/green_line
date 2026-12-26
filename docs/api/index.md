@@ -464,3 +464,4 @@ the repository root; see the [script inventory](../../scripts/README.md).
 | `scripts/gen_binding.py` | Emit owner-supplied metadata for Green Line's existing declaration. |
 | `scripts/gen_envelopes.py` | Local repository CLI entry point. |
 | `scripts/gen_formalism_ledger.py` | Regenerate ``data/formalism_claim_ledger.json`` from the manuscript blocks. |
+| `scripts/render_manuscript.py` | Validate and render docs/manuscript/ to Markdown, HTML, and (when available) PDF. |

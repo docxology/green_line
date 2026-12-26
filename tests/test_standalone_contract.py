@@ -64,6 +64,6 @@ def test_runtime_dependencies_empty() -> None:
     assert pyproject["project"]["dependencies"] == []
     dev = pyproject["dependency-groups"]["dev"]
     joined = " ".join(dev)
-    for allowed in ("pytest", "pytest-cov", "ruff"):
+    for allowed in ("pytest", "pytest-cov", "ruff", "pyyaml"):
         assert allowed in joined
-    assert len(dev) == 3
+    assert len(dev) == 4
