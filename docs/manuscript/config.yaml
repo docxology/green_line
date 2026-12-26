@@ -16,12 +16,15 @@ publication:
   archived_version: "0.5.0"
   archived_version_doi: "10.5281/zenodo.24124419"
   doi_status: "10.5281/zenodo.24124419 identifies the v0.5.0 source ZIP"
+  github_repository: "docxology/green_line"
+  release_status: "unreleased"
   repository_url: "https://github.com/docxology/green_line"
 keywords:
   - "active inference"
   - "governance"
   - "apprenticeship"
   - "growth records"
+manuscript_dir: "docs/manuscript"
 render:
   formats:
     pdf: true
