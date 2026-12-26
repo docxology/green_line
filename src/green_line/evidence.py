@@ -5,7 +5,7 @@ from datetime import date
 import hashlib
 import json
 from dataclasses import asdict
-from typing import TypeGuard
+from typing import TypeGuard, cast
 
 from .intake import COUNTER_SIGNAL_PHRASES, is_unicode_text, observation_exclusion
 from .records import IntakeDisposition, NextReview
@@ -65,6 +65,32 @@ def _labels(value: object) -> list[str | dict[str, str] | None] | None:
     return sorted((_label(item) for item in value), key=canonical_json)
 
 
+def _dated_entry(item: object) -> dict[str, object]:
+    noted = getattr(item, "noted_on", None)
+    entry: dict[str, object] = {
+        "label": _label(getattr(item, "label", None)),
+        "noted_on": (
+            _rejected_text(noted)
+            if isinstance(noted, str) and not is_unicode_text(noted)
+            else noted
+            if isinstance(noted, str) or noted is None
+            else ""
+        ),
+    }
+    for field in ("source_ref", "episode_id", "commentary"):
+        value = getattr(item, field, None)
+        entry[field] = (
+            _rejected_text(value)
+            if isinstance(value, str) and not is_unicode_text(value)
+            else value.strip()
+            if isinstance(value, str)
+            else None
+        )
+        if value is not None and (not is_unicode_text(value) or not value.strip()):
+            entry["malformed_metadata"] = True
+    return entry
+
+
 def snapshot_input(attempt: object) -> str:
     description = getattr(attempt, "description", None)
     dated = getattr(attempt, "dated_observations", ())
@@ -72,30 +98,19 @@ def snapshot_input(attempt: object) -> str:
     if _collection(dated):
         entries = []
         for item in dated:
-            noted = getattr(item, "noted_on", None)
-            entry: dict[str, object] = {
-                "label": _label(getattr(item, "label", None)),
-                "noted_on": (
-                    _rejected_text(noted)
-                    if isinstance(noted, str) and not is_unicode_text(noted)
-                    else noted
-                    if isinstance(noted, str) or noted is None
-                    else ""
-                ),
-            }
-            for field in ("source_ref", "episode_id", "commentary"):
-                value = getattr(item, field, None)
-                entry[field] = (
-                    _rejected_text(value)
-                    if isinstance(value, str) and not is_unicode_text(value)
-                    else value.strip()
-                    if isinstance(value, str)
-                    else None
-                )
-                if value is not None and (
-                    not is_unicode_text(value) or not value.strip()
-                ):
-                    entry["malformed_metadata"] = True
+            try:
+                entry = _dated_entry(item)
+            except Exception:
+                # Unreadable item attributes become a fixed excluded record;
+                # no caller exception text enters the normalized snapshot.
+                entry = {
+                    "label": None,
+                    "noted_on": None,
+                    "source_ref": None,
+                    "episode_id": None,
+                    "commentary": None,
+                    "malformed_metadata": True,
+                }
             entries.append(entry)
         entries.sort(key=canonical_json)
     plan = getattr(attempt, "next_review", None)
@@ -129,7 +144,10 @@ def snapshot_input(attempt: object) -> str:
 
 
 def observation_dispositions(
-    snapshot: dict, read_date: date, max_age: int | None, known: frozenset[str]
+    snapshot: dict[str, object],
+    read_date: date,
+    max_age: int | None,
+    known: frozenset[str],
 ) -> tuple[IntakeDisposition, ...]:
     result = []
     for channel in ("observations", "dated_observations"):
@@ -151,9 +169,11 @@ def observation_dispositions(
                 )
             )
             continue
-        for item in raw:
-            entry = (
-                {"label": item, "noted_on": None} if channel == "observations" else item
+        for raw_item in cast("list[object]", raw):
+            entry: dict[str, object] = (
+                {"label": raw_item, "noted_on": None}
+                if channel == "observations"
+                else cast("dict[str, object]", raw_item)
             )
             raw_label, raw_noted = entry["label"], entry["noted_on"]
             label = raw_label if isinstance(raw_label, str) else None
@@ -193,6 +213,8 @@ def observation_dispositions(
                         code = "CURRENT"
             if disposition == "accepted" and label not in known:
                 code = "UNREQUIRED_" + code
+            source_ref = entry.get("source_ref")
+            episode_id = entry.get("episode_id")
             result.append(
                 IntakeDisposition(
                     label,
@@ -200,12 +222,8 @@ def observation_dispositions(
                     noted,
                     disposition,
                     code,
-                    entry.get("source_ref")
-                    if isinstance(entry.get("source_ref"), str)
-                    else None,
-                    entry.get("episode_id")
-                    if isinstance(entry.get("episode_id"), str)
-                    else None,
+                    source_ref if isinstance(source_ref, str) else None,
+                    episode_id if isinstance(episode_id, str) else None,
                     note,
                 )
             )

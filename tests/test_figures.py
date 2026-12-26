@@ -69,6 +69,24 @@ def test_cover_registered_and_rasterized(tmp_path: Path) -> None:
     assert cover[0]["png_sha256"] == hashlib.sha256(png.read_bytes()).hexdigest()
 
 
+def test_built_registry_cover_entry_matches_figures_entry(tmp_path: Path) -> None:
+    build_figures(tmp_path)
+    registry = json.loads(
+        (tmp_path / "output" / "figures" / "figure_registry.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    figures = registry["figures"]
+    cover = registry["cover"]
+    matching = [entry for entry in figures if entry["label"] == "fig:green-line-cover"]
+    assert len(matching) == 1
+    assert cover == matching[0] == figures[-1]
+    svg = tmp_path / "output" / "figures" / "green_line_cover.svg"
+    png = tmp_path / "output" / "figures" / "green_line_cover.png"
+    assert cover["sha256"] == hashlib.sha256(svg.read_bytes()).hexdigest()
+    assert cover["png_sha256"] == hashlib.sha256(png.read_bytes()).hexdigest()
+
+
 def test_missing_converter_fails_instead_of_claiming_a_cover(tmp_path):
     previous = os.environ["PATH"]
     try:

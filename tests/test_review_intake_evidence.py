@@ -358,6 +358,83 @@ def test_unicode_exclusions_preserve_counter_signal_metadata_and_date_precedence
     assert reports[0] == reports[1] == reports[2]
 
 
+@pytest.mark.parametrize(
+    "field",
+    ("label", "noted_on", "source_ref", "episode_id", "commentary"),
+)
+@pytest.mark.parametrize("error", (ValueError, RuntimeError))
+def test_hostile_dated_item_attributes_are_excluded_without_leaking_text(field, error):
+    from green_line import GreenRecord, GrowthStatus
+
+    class HostileItem:
+        def __getattr__(self, name):
+            if name == field:
+                raise error("private-exception-text")
+            raise AttributeError(name)
+
+    record = GreenRecord(
+        "practice", "Practice", "Record practice.", frozenset({"research"}), ("mentor",)
+    )
+    attempt = CultivationAttempt(
+        "private",
+        record.tags,
+        dated_observations=(
+            HostileItem(),
+            Observation("mentor", "2026-08-29"),
+        ),
+    )
+    reading = read_cultivation(attempt, (record,), as_of="2026-08-29")
+    assert reading.status is GrowthStatus.STAGED
+    assert reading.marker_surfaces[0].present == ("mentor",)
+    assert sorted(
+        (d.disposition, d.reason_code) for d in reading.intake_dispositions
+    ) == [("accepted", "CURRENT"), ("excluded", "MALFORMED_LABEL")]
+    report = canonical_reading(reading)
+    assert "private-exception-text" not in report
+    assert all(
+        "private-exception-text" not in (d.note or "")
+        for d in reading.intake_dispositions
+    )
+    assert canonical_reading(replay_reading(report)) == report
+
+
+def test_hostile_dated_item_text_does_not_change_snapshot_identity():
+    class HostileItem:
+        def __init__(self, message):
+            self.message = message
+
+        @property
+        def label(self):
+            raise ValueError(self.message)
+
+    snapshots = {
+        json.loads(
+            read_cultivation(
+                CultivationAttempt(
+                    "private", dated_observations=(HostileItem(message),)
+                ),
+                as_of="2026-08-29",
+            ).normalized_input
+        )["dated_observations"][0]["label"]
+        for message in ("first-private-text", "second-private-text")
+    }
+    assert snapshots == {None}
+
+
+def test_process_control_exception_from_dated_item_propagates():
+    from green_line.intake import observation_exclusion
+
+    class ControlItem:
+        @property
+        def label(self):
+            raise KeyboardInterrupt("process control")
+
+    attempt = CultivationAttempt("private", dated_observations=(ControlItem(),))
+    with pytest.raises(KeyboardInterrupt):
+        read_cultivation(attempt, as_of="2026-08-29")
+    assert observation_exclusion("mentor") is None
+
+
 def test_malformed_instrument_configuration_is_rejected_before_native_output():
     for bad in ("\ud800", "custom-\ud801"):
         with pytest.raises(ValueError) as exc:

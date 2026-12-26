@@ -94,6 +94,72 @@ def test_manuscript_config_includes_template_metadata_fields() -> None:
     assert re.search(r'^  release_status: "unreleased"$', config, re.MULTILINE)
 
 
+def test_pyproject_uses_pep639_apache_license_and_setuptools_floor() -> None:
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    project = pyproject["project"]
+    assert project["license"] == "Apache-2.0"
+    assert project["license-files"] == ["LICENSE"]
+    requires = " ".join(pyproject["build-system"]["requires"])
+    match = re.search(r"setuptools>=(\d+)", requires)
+    assert match is not None and int(match.group(1)) >= 77
+
+
+def test_codemeta_matches_repository_and_release_metadata() -> None:
+    from green_line import __version__
+
+    codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    released = re.search(r'^date-released: "([^"]+)"', citation, re.MULTILINE)
+    config_date = re.search(r'^  date: "([^"]+)"', config, re.MULTILINE)
+    assert released is not None and config_date is not None
+    assert codemeta["name"] == "green_line"
+    assert codemeta["version"] == __version__
+    assert codemeta["codeRepository"] == "https://github.com/docxology/green_line"
+    assert codemeta["license"] == "https://spdx.org/licenses/Apache-2.0"
+    assert codemeta["datePublished"] == released.group(1) == config_date.group(1)
+    assert "dateCreated" not in codemeta
+    assert "Publication and citation guide" not in codemeta["description"]
+    assert "Verified" not in codemeta["description"]
+    assert "compliance-" not in json.dumps(codemeta).lower()
+
+
+def test_citation_and_license_metadata_agree() -> None:
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert re.search(r"^license:\s*Apache-2\.0$", citation, re.MULTILINE)
+    assert re.search(r'^  license: "Apache-2\.0"$', config, re.MULTILINE)
+    assert 'repository-code: "https://github.com/docxology/green_line"' in citation
+    assert "Apache License" in license_text and "Version 2.0" in license_text
+
+
+def test_active_docs_and_metadata_do_not_use_compliance_names() -> None:
+    active = (
+        "README.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "CITATION.cff",
+        "pyproject.toml",
+        "codemeta.json",
+        ".zenodo.json",
+        "compliance_profile.yaml",
+        "docs/README.md",
+        "docs/publication.md",
+        "docs/verification.md",
+        "docs/repository-standard.md",
+        "docs/releases/v0.5.1.md",
+        "docs/manuscript/README.md",
+        "docs/manuscript/config.yaml",
+    )
+    offenders = [
+        path
+        for path in active
+        if "compliance-" in (ROOT / path).read_text(encoding="utf-8").lower()
+    ]
+    assert offenders == []
+
+
 def test_verified_archive_dois_are_synchronized() -> None:
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     zenodo = json.loads((ROOT / ".zenodo.json").read_text())

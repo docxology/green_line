@@ -9,10 +9,12 @@ from math import ceil
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Any
 
 from green_line import (
     GREEN_RECORDS,
     TAG_VOCABULARY,
+    GreenRecord,
     __version__,
     registry_digest,
 )
@@ -301,7 +303,7 @@ def growth_cards_svg() -> str:
     )
 
 
-def marker_matrix_svg(records: tuple = GREEN_RECORDS) -> str:
+def marker_matrix_svg(records: tuple[GreenRecord, ...] = GREEN_RECORDS) -> str:
     """Show the registry's marker contract without implying verification."""
 
     tag_x = 610.0
@@ -645,7 +647,7 @@ def green_line_cover_svg() -> str:
     )
 
 
-def figure_registry() -> dict:
+def figure_registry() -> dict[str, Any]:
     """The derived figure registry, deterministic and digest-pinned.
 
     Entries carry the migrated ``fig:*`` accessibility shape: a ``label``
@@ -745,7 +747,7 @@ def build_figures(project_root: Path | None = None) -> list[Path]:
     }
     reg = figure_registry()
     generated: list[Path] = []
-    entries: list = []
+    entries: list[dict[str, Any]] = []
     for entry in reg["figures"]:
         name = Path(entry["filename"]).stem
         svg_path = out / (name + ".svg")
@@ -763,6 +765,10 @@ def build_figures(project_root: Path | None = None) -> list[Path]:
             generated.append(png_path)
         entries.append(entry)
     registry_out = {**reg, "figures": entries}
+    cover_label = reg["cover"]["label"]
+    registry_out["cover"] = next(
+        entry for entry in entries if entry["label"] == cover_label
+    )
     (out / "figure_registry.json").write_text(
         json.dumps(registry_out, indent=2) + "\n", encoding="utf-8"
     )

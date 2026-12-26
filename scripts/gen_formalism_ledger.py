@@ -12,12 +12,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from green_line.formalism_ledger import build_ledger
+from green_line.formalism_ledger import build_ledger, check_ledger
 
 
 def main() -> int:
-    if len(sys.argv) != 1:
-        print("usage: gen_formalism_ledger.py (no arguments)", file=sys.stderr)
+    args = sys.argv[1:]
+    if args == ["--check"]:
+        if check_ledger():
+            print("data/formalism_claim_ledger.json is current")
+            return 0
+        print(
+            "data/formalism_claim_ledger.json is stale; "
+            "run scripts/gen_formalism_ledger.py",
+            file=sys.stderr,
+        )
+        return 1
+    if args:
+        print(
+            "usage: gen_formalism_ledger.py [--check]",
+            file=sys.stderr,
+        )
         return 2
     print(build_ledger())
     return 0

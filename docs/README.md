@@ -19,4 +19,6 @@ reading.
 | Review earlier implementation and maintenance decisions | [October 2026 review](review_20261020.md) and [maintenance record](TODO.md) |
 
 The [project README](../README.md) introduces the instrument and its place in
-the Line Set. See the [documentation contract](AGENTS.md) for editing guidance.
+the Line Set. See the [documentation index](documentation-index.md) for the
+complete page list and the [documentation contract](AGENTS.md) for editing
+guidance.

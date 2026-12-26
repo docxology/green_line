@@ -4,10 +4,14 @@ Manuscript sources live in `docs/manuscript/`:
 
 - `config.yaml` — paper metadata (`paper.title`, `paper.version`, `authors`, `files`)
 - `references.bib` — bibliography
-- sections listed in `files`
-- `figures/` — figure assets or registry
+- ordered `00_abstract.md` through `06_conclusion.md` and `99_references.md`
+  — the eight authored sections listed in `files`
+- `figures/` — figure directory notes
 
-Validate that every listed section exists, is non-empty, and has no unresolved
-placeholders (`{{token}}` or `<<TOKEN>>`). Render the manuscript offline to
-Markdown/HTML (and PDF when Pandoc and XeLaTeX are available), describing the
-rendered outputs with SHA-256 digests in a deterministic manifest.
+Tests check that every file listed in `files` exists, is non-empty, and has no
+unresolved placeholders (`{{token}}` or `<<TOKEN>>`), and that the list matches
+the eight sections in the [manuscript index](../manuscript/README.md). Rendering
+uses the pinned Template workflow in the
+[development guide](../development.md#render-and-validate-the-manuscript);
+build the cover with `scripts/build_figures.py` first. Generated outputs stay
+under `output/`.

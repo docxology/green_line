@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "green_line",
-  "description": "Green Line v0.5.1 by Daniel Ari Friedman. Verified v0.5.0 source archive \u00b7 Publication and citation guide",
+  "description": "A capacity-under-development instrument: the green line of the docxology line-set. It records what is deliberately still being learned with marker/counter-signal staging and reads declared growth records against a versioned registry. Never competence, mastery, certification, or virtue.",
   "version": "0.5.1",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/green_line",
@@ -10,8 +10,9 @@
     {
       "@type": "Person",
       "givenName": "Daniel Ari",
-      "familyName": "Friedman"
+      "familyName": "Friedman",
+      "orcid": "https://orcid.org/0000-0001-6232-9096"
     }
   ],
-  "dateCreated": "2026-12-26"
+  "datePublished": "2026-12-23"
 }

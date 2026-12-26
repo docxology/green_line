@@ -2,10 +2,11 @@
 
 This document is the normative standard for repositories in the `docxology`
 fleet. It is aligned with `docxology/template` (the manuscript-rendering and
-research-codebase meta-repo) and demonstrated by this repository,
+research-codebase meta-repo) and demonstrated by
 `docxology/template_docxology_public`. The conformance checker in
-`src/template_docxology_public/compliance.py` and `compliance_profile.yaml`
-implement the machine-checkable subset.
+`docxology/template_docxology_public`
+(`src/template_docxology_public/compliance.py`) and this repository's
+`compliance_profile.yaml` implement the machine-checkable subset.
 
 Requirement words: **MUST** = required (checker failure if absent),
 **SHOULD** = recommended (checker warning if absent).
@@ -76,12 +77,17 @@ Additional rules:
 - Rendered output belongs under `output/manuscript/` (ignored, regenerable) and
   MUST include a deterministic `render_manifest.json` with SHA-256 digests of
   sources, bibliography, config, and outputs.
-- `scripts/render_manuscript.py` (or an equivalent documented script) MUST
-  validate, render, and verify (`--check`) the manuscript offline.
+- A documented offline manuscript validation and render path MUST exist:
+  either a local `scripts/render_manuscript.py` or the repository's pinned
+  `docxology/template` render workflow. Where a local validator is provided,
+  it MUST support a `--check` mode.
 - `config.yaml` metadata is compatible with the rendering pipeline in
-  `docxology/template`; repositories migrating from the template MUST keep the
-  hydrated sources and figure/evidence registries consistent with what the
-  rendered manuscript claims.
+  `docxology/template`; repositories migrating from the template MUST keep
+  the hydrated sources and figure/evidence registries consistent with what the
+  rendered manuscript claims. Repositories that keep placeholder-free resolved
+  copies MUST ensure every listed file exists, contains no unresolved
+  placeholders, and resolves its relative figure links to the declared
+  generated output paths.
 
 ## 5. `docs/api/` contract
 
@@ -112,7 +118,8 @@ Additional rules:
   or calendar versioning (`YYYY.MM.DD` with optional `.N`).
 - The version MUST be consistent across:
   1. `pyproject.toml` → `[project].version`
-  2. package `__version__` (`src/<package>/__init__.py`)
+  2. package `__version__` (`src/<package>/__init__.py` or the version module
+     that `__init__.py` re-exports, such as `src/<package>/version.py`)
   3. `CITATION.cff` → `version`
   4. newest released `CHANGELOG.md` heading
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
@@ -149,12 +156,14 @@ meta-repo. Compliance with its conventions means, at minimum:
 
 ## 10. Fleet conformance workflow
 
-Run the checker against one repository or a directory of checkouts:
+Run the canonical checker from a checkout of
+`docxology/template_docxology_public` against one repository or a directory of
+checkouts:
 
 ```bash
 python scripts/check_compliance.py --root /path/to/repo
 python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
+python scripts/check_compliance.py --fleet /path/to/docxology/Public
 ```
 
 Discovery issues across the fleet use five severity labels in the title prefix:
@@ -173,7 +182,7 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] docs/README.md, docs/documentation-index.md, docs/repository-standard.md, docs/verification.md
 - [ ] docs/guides/ (≥2), docs/releases/, docs/manuscript/, docs/api/
 - [ ] docs/manuscript/config.yaml valid; sections and references present; no placeholders
-- [ ] scripts: version check, API docs check, manuscript validate/render/check, compliance check
+- [ ] checks: version consistency tests, `scripts/build_api_docs.py --check`, the documented manuscript validation/render workflow, and the canonical compliance check from `docxology/template_docxology_public`
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
 - [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
-- [ ] `python scripts/check_compliance.py --root .` passes all required checks
+- [ ] `python scripts/check_compliance.py --root .` passes all required checks when run from `docxology/template_docxology_public`

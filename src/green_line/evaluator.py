@@ -34,7 +34,7 @@ from .model import (
 )
 from .registry import GREEN_RECORDS
 from .registry import TAG_VOCABULARY
-from .serialization import canonical_registry, registry_digest
+from .canonical import canonical_registry, registry_digest
 from .records import EvaluationContext, MarkerEvidence
 from .evidence import (
     POLICY_VERSION,

@@ -14,9 +14,7 @@ BLOCK = re.compile(r"^::: \{(?P<attrs>[^}]*)\}\s*$", re.M)
 LABEL = re.compile(r"#([a-z]+:[a-z0-9-]+)")
 
 
-def build_ledger() -> str:
-    """Derive the citation rows, write the ledger, and return the summary line."""
-
+def _ledger_payload() -> dict[str, object]:
     labels: dict[str, tuple[str, int]] = {}
     for path in sorted(MANUSCRIPT.glob("*.md")):
         for match in BLOCK.finditer(path.read_text(encoding="utf-8")):
@@ -50,7 +48,7 @@ def build_ledger() -> str:
             }
         )
 
-    payload = {
+    return {
         "schema_version": "1.0",
         "purpose": (
             "Declares the manuscript's formalism-block labels so the render "
@@ -63,5 +61,24 @@ def build_ledger() -> str:
         ),
         "claims": rows,
     }
-    OUT.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
-    return f"wrote {OUT} with {len(rows)} rows"
+
+
+def render_ledger() -> str:
+    """Render the ledger JSON without writing it."""
+
+    return json.dumps(_ledger_payload(), indent=1) + "\n"
+
+
+def check_ledger() -> bool:
+    """Return whether the committed ledger matches the current derivation."""
+
+    return OUT.is_file() and OUT.read_text(encoding="utf-8") == render_ledger()
+
+
+def build_ledger() -> str:
+    """Derive the citation rows, write the ledger, and return the summary line."""
+
+    content = render_ledger()
+    OUT.write_text(content, encoding="utf-8")
+    rows = len(json.loads(content)["claims"])
+    return f"wrote {OUT} with {rows} rows"
