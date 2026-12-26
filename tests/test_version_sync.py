@@ -84,6 +84,16 @@ def test_publication_dates_and_current_edition_agree() -> None:
     assert f"Source edition **{__version__}**, dated {formatted}." in publication
 
 
+def test_manuscript_config_includes_template_metadata_fields() -> None:
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    assert (ROOT / "docs" / "manuscript").is_dir()
+    assert re.search(r'^manuscript_dir: "docs/manuscript"$', config, re.MULTILINE)
+    assert re.search(
+        r'^  github_repository: "docxology/green_line"$', config, re.MULTILINE
+    )
+    assert re.search(r'^  release_status: "unreleased"$', config, re.MULTILINE)
+
+
 def test_verified_archive_dois_are_synchronized() -> None:
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     zenodo = json.loads((ROOT / ".zenodo.json").read_text())
