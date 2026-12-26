@@ -29,7 +29,8 @@ from .serialization import (
     reading_digest,
     registry_digest,
 )
-from .version import __version__
+
+__version__ = "0.5.1"
 from .records import EvaluationContext, IntakeDisposition, MarkerEvidence, NextReview
 from .serialization import replay_reading
 from .comparison import DeclarationComparison, compare_readings
