@@ -30,7 +30,7 @@ from .serialization import (
     registry_digest,
 )
 
-__version__ = "0.5.1"
+__version__ = "2026.12.29"
 from .records import EvaluationContext, IntakeDisposition, MarkerEvidence, NextReview
 from .serialization import replay_reading
 from .comparison import DeclarationComparison, compare_readings

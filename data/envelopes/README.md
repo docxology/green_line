@@ -42,7 +42,7 @@ full producer SHA. Choose a new empty destination outside this historical editio
 uv run python scripts/gen_envelopes.py --output-dir <new-empty-directory> --source-commit <actual-producer-sha>
 ```
 
-No 0.5.1 current edition has been generated in this checkout; generation requires
+No 2026.12.29 development edition has been generated in this checkout; generation requires
 the actual committed producer SHA, which this documentation cannot supply.
 Retain that edition's complete manifest, exact source hashes, registry/input/report/
 envelope/provenance identities and original evaluation context. An edition produced

@@ -2,7 +2,7 @@
 
 ## Source citation and archive objects
 
-Source edition **0.5.1**, dated December 23, 2026. Cite inspected source
+Source edition **2026.12.29**, dated December 29, 2026. Cite inspected source
 through <https://github.com/docxology/green_line> with its version and exact revision.
 A source declaration, GitHub Release, source archive, and rendered manuscript
 are separate objects; each needs its own publication and qualification evidence.
