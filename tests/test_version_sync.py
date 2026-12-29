@@ -29,7 +29,8 @@ def test_changelog_names_current_version() -> None:
     from green_line import __version__
 
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert f"## {__version__}" in changelog
+    first_version = re.search(r"^## \[?\d.*$", changelog, re.MULTILINE)
+    assert first_version and first_version.group() == f"## [{__version__}] (planned)"
 
 
 def test_uv_lock_project_version_matches_package() -> None:
@@ -76,8 +77,8 @@ def test_publication_dates_and_current_edition_agree() -> None:
     assert version_match.group(1) == __version__
     config_date = date_match.group(1)
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    released_match = re.search(r'^date-released: "([^"]+)"', citation, re.MULTILINE)
-    assert released_match and released_match.group(1) == config_date
+    assert not re.search(r"^date-released:", citation, re.MULTILINE)
+    assert config_date == "-".join(__version__.split(".")[:3])
     parsed = datetime.date.fromisoformat(config_date)
     formatted = f"{parsed.strftime('%B')} {parsed.day}, {parsed.year}"
     publication = (ROOT / "docs" / "publication.md").read_text(encoding="utf-8")
@@ -110,14 +111,15 @@ def test_codemeta_matches_repository_and_release_metadata() -> None:
     codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
-    released = re.search(r'^date-released: "([^"]+)"', citation, re.MULTILINE)
+    assert "date-released:" not in citation.split("references:", 1)[0]
     config_date = re.search(r'^  date: "([^"]+)"', config, re.MULTILINE)
-    assert released is not None and config_date is not None
+    assert config_date is not None
     assert codemeta["name"] == "green_line"
     assert codemeta["version"] == __version__
     assert codemeta["codeRepository"] == "https://github.com/docxology/green_line"
     assert codemeta["license"] == "https://spdx.org/licenses/Apache-2.0"
-    assert codemeta["datePublished"] == released.group(1) == config_date.group(1)
+    assert "datePublished" not in codemeta
+    assert codemeta["dateModified"] == config_date.group(1)
     assert "dateCreated" not in codemeta
     assert "Publication and citation guide" not in codemeta["description"]
     assert "Verified" not in codemeta["description"]

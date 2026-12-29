@@ -38,7 +38,7 @@ Historical byte reproduction requires the matching source checkout and hashes,
 not just passing its SHA to today's generator. `--source-commit` labels the
 running source; it does not load or verify a historical checkout. Both
 `--source-commit` and `--output-dir` are required: no implicit HEAD declaration
-or historical output directory is selected. No 0.5.1 current edition has been
+or historical output directory is selected. No 2026.12.29 development edition has been
 generated here; generate one into a new empty destination only after its
 producer source is committed, using that actual full SHA; see
 the [edition recipe](../data/envelopes/README.md). The named same-subject fixture

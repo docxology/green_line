@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "green_line",
   "description": "A capacity-under-development instrument: the green line of the docxology line-set. It records what is deliberately still being learned with marker/counter-signal staging and reads declared growth records against a versioned registry. Never competence, mastery, certification, or virtue.",
-  "version": "0.5.1",
+  "version": "2026.12.29",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/green_line",
   "author": [
@@ -14,5 +14,5 @@
       "orcid": "https://orcid.org/0000-0001-6232-9096"
     }
   ],
-  "datePublished": "2026-12-23"
+  "dateModified": "2026-12-29"
 }
