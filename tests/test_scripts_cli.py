@@ -11,6 +11,30 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def test_render_manuscript_rejects_unknown_format_before_writing(
+    tmp_path: Path,
+) -> None:
+    output = tmp_path / "render"
+    result = subprocess.run(
+        [
+            sys.executable,
+            "scripts/render_manuscript.py",
+            "--formats",
+            "md,hmtl",
+            "--output-dir",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+        env={"PYTHONPATH": str(ROOT / "src")},
+    )
+    assert result.returncode == 2
+    assert "unknown output format(s): hmtl" in result.stderr
+    assert not result.stdout
+    assert not output.exists()
+
+
 def test_build_figures_cli_rejects_arguments() -> None:
     result = subprocess.run(
         [sys.executable, "scripts/build_figures.py", "extra"],
