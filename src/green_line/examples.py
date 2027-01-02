@@ -120,40 +120,37 @@ def build_examples(
         )
         envelope = reading_envelope(reading, subject, refs, strict=True)
         report_text = canonical_reading(reading)
-        envelope_text = canonical_envelope(envelope)
+        envelope_text = canonical_envelope(envelope) + "\n"
         report_path, envelope_path = out / f"{name}.report.json", out / f"{name}.json"
-        report_path.write_text(report_text, encoding="utf-8")
-        envelope_path.write_text(envelope_text + "\n", encoding="utf-8")
+        report_path.write_bytes(report_text.encode("utf-8"))
+        envelope_path.write_bytes(envelope_text.encode("utf-8"))
         paths.extend((report_path, envelope_path))
         rows.append(
             {
                 "report": report_path.name,
                 "envelope": envelope_path.name,
                 "report_sha256": content_digest(report_text),
-                "envelope_sha256": content_digest(envelope_text + "\n"),
+                "envelope_sha256": content_digest(envelope_text),
                 "provenance_digest": provenance_digest(envelope, reading),
                 "context": json.loads(report_text)["context"],
                 "review_date": day,
             }
         )
     manifest = out / "manifest.json"
-    manifest.write_text(
-        json.dumps(
-            {
-                "schema_version": "green.example-bundle/1.0",
-                "source_commit": source_commit,
-                "source_hashes": source_hashes(),
-                "invocation": (
-                    "scripts/gen_envelopes.py --output-dir <output_dir> "
-                    "--source-commit <source_commit>"
-                ),
-                "examples": rows,
-            },
-            sort_keys=True,
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
+    manifest_text = json.dumps(
+        {
+            "schema_version": "green.example-bundle/1.0",
+            "source_commit": source_commit,
+            "source_hashes": source_hashes(),
+            "invocation": (
+                "scripts/gen_envelopes.py --output-dir <output_dir> "
+                "--source-commit <source_commit>"
+            ),
+            "examples": rows,
+        },
+        sort_keys=True,
+        indent=2,
     )
+    manifest.write_bytes((manifest_text + "\n").encode("utf-8"))
     paths.append(manifest)
     return paths

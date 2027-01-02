@@ -17,14 +17,18 @@ def test_g08_current_generation_resolves_every_digest_and_replays(tmp_path):
     commit = "a" * 40
     paths = build_examples(tmp_path, source_commit=commit)
     assert paths
-    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    manifest_bytes = (tmp_path / "manifest.json").read_bytes()
+    assert manifest_bytes.endswith(b"\n")
+    assert b"\r\n" not in manifest_bytes
+    manifest = json.loads(manifest_bytes)
     assert manifest["source_commit"] == commit
     assert source_hashes() == manifest["source_hashes"]
     for row in manifest["examples"]:
-        report = (tmp_path / row["report"]).read_text()
-        envelope = json.loads((tmp_path / row["envelope"]).read_text())
+        report_bytes = (tmp_path / row["report"]).read_bytes()
+        report = report_bytes.decode("utf-8")
+        envelope = json.loads((tmp_path / row["envelope"]).read_bytes())
         assert (
-            hashlib.sha256(report.encode()).hexdigest()
+            hashlib.sha256(report_bytes).hexdigest()
             == row["report_sha256"]
             == envelope["report_ref"]
         )
