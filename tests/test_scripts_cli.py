@@ -11,7 +11,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_render_manuscript_rejects_unknown_format_before_writing(tmp_path: Path) -> None:
+def test_render_manuscript_rejects_unknown_format_before_writing(
+    tmp_path: Path,
+) -> None:
     output = tmp_path / "render"
     result = subprocess.run(
         [
