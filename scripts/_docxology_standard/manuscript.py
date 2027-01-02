@@ -288,6 +288,10 @@ def render_manuscript(
     formats: tuple[str, ...] = ("md", "html", "pdf"),
 ) -> dict[str, object]:
     """Validate and render the manuscript; return the render manifest."""
+    requested = tuple(formats)
+    unknown = sorted(set(requested) - {"md", "html", "pdf"})
+    if unknown:
+        raise ValueError(f"unknown output format(s): {', '.join(unknown)}")
     root = Path(root).resolve()
     checks = validate_manuscript(root)
     failures = [c for c in checks if c["status"] == "fail"]
@@ -317,7 +321,6 @@ def render_manuscript(
     renderers: dict[str, str] = {"md": "builtin-concat"}
     outputs: dict[str, str] = {"_combined_manuscript.md": _sha256(combined_path)}
     skipped: list[str] = []
-    requested = tuple(formats)
 
     if "html" in requested:
         html_path = out / "manuscript.html"
